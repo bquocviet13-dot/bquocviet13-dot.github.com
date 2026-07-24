@@ -3,76 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TTPT</title>
-
+<title>Fire Streak</title>
 <style>
-body{
-margin:0;
-height:100vh;
-display:flex;
-justify-content:center;
-background-image:url("https://images.unsplash.com/photo-1518199266791-5375a83190b7");
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
-font-family:Arial;
-color:white;
-overflow:hidden;
-}
-
-.box{
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(10px);
-padding:35px;
-border-radius:20px;
-text-align:center;
-width:320px;
-}
-
-h1{
-font-size:42px;
-margin:0;
-}
-
-p{
-opacity:.8;
-}
-
-a{
-display:block;
-margin:15px 0;
-padding:12px;
-border-radius:12px;
-background:white;
-color:#111;
-text-decoration:none;
-font-weight:bold;
-transition:.3s;
-}
-
-a:hover{
-transform:scale(1.05);
-}
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(180deg,#ff8c00,#ff4500,#7a1200);font-family:Arial;color:#fff;overflow:hidden}
+.container{text-align:center}
+#count{font-size:38px;font-weight:bold;margin-bottom:18px}
+#fire{font-size:120px;cursor:pointer;transition:.18s;user-select:none;filter:drop-shadow(0 0 20px gold)}
+#msg{margin-top:18px;font-size:22px;font-weight:bold}
+.spark{position:fixed;pointer-events:none;animation:fly .8s linear forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+button{display:none;margin:20px auto;padding:12px 22px;border:none;border-radius:10px;font-size:18px}
 </style>
-
 </head>
-
 <body>
-
-<div class="box">
-<h1>chan bố m đi</h1>
-
-<p> tình yêu của mình đối với T .</p>
-
-<a href="#">Thời gian thầm thương T</a>
-
-<a href="#">Tình cảm dành cho T</a>
-
-<a href="#">nỗi nhung nhớ dành cho T</a>
-
-<a href="#"> Love T </a>
-
+<div class="container">
+<div id="count">🔥 0 / 10</div>
+<div id="fire">🔥</div>
+<div id="msg">Nhấn vào ngọn lửa để giữ chuỗi!</div>
+<button id="again">Giữ tiếp 🔥</button>
 </div>
-
+<script>
+let c=0;
+const fire=document.getElementById('fire');
+const count=document.getElementById('count');
+const msg=document.getElementById('msg');
+const again=document.getElementById('again');
+function spark(){
+ for(let i=0;i<16;i++){
+  let s=document.createElement('div');
+  s.className='spark'; s.textContent='✨';
+  s.style.left=innerWidth/2+'px'; s.style.top=innerHeight/2+'px';
+  s.style.setProperty('--x',(Math.random()*300-150)+'px');
+  s.style.setProperty('--y',(Math.random()*300-150)+'px');
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),800);
+ }
+}
+fire.onclick=()=>{
+ if(c>=10)return;
+ c++;
+ count.textContent='🔥 '+c+' / 10';
+ fire.style.transform='scale(1.25)';
+ setTimeout(()=>fire.style.transform='scale(1)',150);
+ spark();
+ if(c==10){
+   msg.innerHTML='🎉 Chúc mừng bạn!<br><br>Bạn đã giữ lửa mà không bị nhắc như một con bò 🐮🔥';
+   again.style.display='inline-block';
+ }else{
+   msg.textContent='Giữ lửa tốt lắm! 🔥';
+ }
+};
+again.onclick=()=>{
+ c=0;count.textContent='🔥 0 / 10';
+ msg.textContent='Nhấn vào ngọn lửa để giữ chuỗi!';
+ again.style.display='none';
+}
+</script>
 </body>
 </html>
