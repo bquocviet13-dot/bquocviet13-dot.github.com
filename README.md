@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title> 爱心代码 </title>
+    <title> tao thích mày, làm bạn gái tao nhé </title>
     <meta charset="UTF-8">
     <meta name="Keywords" content="爱心代码，程序员表白">
     <meta name="Description" content="爱心代码，HTML文件，何书悦GitHub爱心代码项目">
